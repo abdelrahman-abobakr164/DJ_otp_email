@@ -16,7 +16,7 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user:
             request.session["temp_user_id"] = user.id
-            device, _ = EmailDevice.objects.get_or_create(user=user, name="default")
+            device, created = EmailDevice.objects.get_or_create(user=user, name="default")
             token = random_number_token(length=6)
             device.token = token
             device.save()
